@@ -4,6 +4,7 @@ import cors from 'cors';
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './config/swagger';
 import healthRouter from './routes/health';
+import authRouter from './routes/auth';
 
 export function createApp() {
   const app = express();
@@ -16,7 +17,8 @@ export function createApp() {
 
   app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
   app.use('/api/health', healthRouter);
-  // TODO: app.use('/api/auth', ...), '/api/users', '/api/posts', '/api/comments', '/api/ai'
+  app.use('/api/auth', authRouter);
+  // TODO: '/api/users', '/api/posts', '/api/comments', '/api/ai'
 
   return app;
 }
