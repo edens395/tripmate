@@ -13,7 +13,14 @@
     "testEnvironment": "node",
     "roots": [
       "<rootDir>/tests"
-    ]
+    ],
+    "testMatch": [
+      "**/?(*.)+(spec|test).ts"
+    ],
+    "setupFiles": [
+      "<rootDir>/tests/helpers/setupEnv.ts"
+    ],
+    "testTimeout": 30000
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
